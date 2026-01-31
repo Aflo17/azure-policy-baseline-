@@ -1,0 +1,10 @@
+{
+  "if": {
+    "allOf": [
+      { "field": "type", "notIn": "[parameters('allowedTypes')]" },
+      { "field": "type", "notLike": "Microsoft.Authorization/*" },
+      { "field": "type", "notLike": "Microsoft.Resources/deployments" }
+    ]
+  },
+  "then": { "effect": "Deny" }
+}

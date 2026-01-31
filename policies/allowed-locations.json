@@ -1,0 +1,9 @@
+{
+  "if": {
+    "allOf": [
+      { "field": "location", "notIn": "[parameters('listOfAllowedLocations')]" },
+      { "field": "location", "exists": "true" }
+    ]
+  },
+  "then": { "effect": "Deny" }
+}

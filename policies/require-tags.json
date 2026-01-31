@@ -1,0 +1,25 @@
+{
+  "if": {
+    "anyOf": [
+      {
+        "allOf": [
+          { "value": "[parameters('requiredTags')[0]]", "exists": "true" },
+          { "field": "[concat('tags[', parameters('requiredTags')[0], ']')]", "exists": "false" }
+        ]
+      },
+      {
+        "allOf": [
+          { "value": "[parameters('requiredTags')[1]]", "exists": "true" },
+          { "field": "[concat('tags[', parameters('requiredTags')[1], ']')]", "exists": "false" }
+        ]
+      },
+      {
+        "allOf": [
+          { "value": "[parameters('requiredTags')[2]]", "exists": "true" },
+          { "field": "[concat('tags[', parameters('requiredTags')[2], ']')]", "exists": "false" }
+        ]
+      }
+    ]
+  },
+  "then": { "effect": "Deny" }
+}
